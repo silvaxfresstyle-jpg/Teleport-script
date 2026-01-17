@@ -1,0 +1,108 @@
+--==============================
+-- CARLUS HUB - FIXED VERSION
+--==============================
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local savedCFrame
+
+--==============================
+-- GUI
+--==============================
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "CarlusHubGui"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local main = Instance.new("Frame")
+main.Parent = gui
+main.Size = UDim2.new(0, 230, 0, 150)
+main.Position = UDim2.new(0.05, 0, 0.35, 0)
+main.BackgroundColor3 = Color3.fromRGB(140, 40, 40)
+main.BorderSizePixel = 0
+main.Active = true
+main.Draggable = true
+
+Instance.new("UICorner", main).CornerRadius = UDim.new(0, 14)
+
+--==============================
+-- TITLE
+--==============================
+
+local title = Instance.new("TextLabel")
+title.Parent = main
+title.Size = UDim2.new(1, -40, 0, 30)
+title.Position = UDim2.new(0, 10, 0, 5)
+title.BackgroundTransparency = 1
+title.Text = "CARLUS HUB"
+title.Font = Enum.Font.Arcade
+title.TextSize = 18
+title.TextColor3 = Color3.new(1,1,1)
+title.TextXAlignment = Enum.TextXAlignment.Left
+
+-- CLOSE BUTTON
+local close = Instance.new("TextButton")
+close.Parent = main
+close.Size = UDim2.new(0, 30, 0, 30)
+close.Position = UDim2.new(1, -35, 0, 5)
+close.Text = "X"
+close.Font = Enum.Font.Arcade
+close.TextSize = 18
+close.TextColor3 = Color3.new(1,1,1)
+close.BackgroundColor3 = Color3.fromRGB(110, 30, 30)
+
+Instance.new("UICorner", close).CornerRadius = UDim.new(0, 8)
+
+close.MouseButton1Click:Connect(function()
+	main.Visible = false
+end)
+
+--==============================
+-- SALVAR POSIÇÃO
+--==============================
+
+local saveBtn = Instance.new("TextButton")
+saveBtn.Parent = main
+saveBtn.Size = UDim2.new(0, 200, 0, 35)
+saveBtn.Position = UDim2.new(0.5, -100, 0, 45)
+saveBtn.Text = "SALVAR POSIÇÃO"
+saveBtn.Font = Enum.Font.Arcade
+saveBtn.TextSize = 14
+saveBtn.TextColor3 = Color3.new(1,1,1)
+saveBtn.BackgroundColor3 = Color3.fromRGB(200, 70, 70)
+
+Instance.new("UICorner", saveBtn).CornerRadius = UDim.new(0, 10)
+
+saveBtn.MouseButton1Click:Connect(function()
+	local char = player.Character
+	if char and char:FindFirstChild("HumanoidRootPart") then
+		savedCFrame = char.HumanoidRootPart.CFrame
+	end
+end)
+
+--==============================
+-- TP INSTANTÂNEO
+--==============================
+
+local tpBtn = Instance.new("TextButton")
+tpBtn.Parent = main
+tpBtn.Size = UDim2.new(0, 200, 0, 35)
+tpBtn.Position = UDim2.new(0.5, -100, 0, 90)
+tpBtn.Text = "⚡ TP INSTANTÂNEO"
+tpBtn.Font = Enum.Font.Arcade
+tpBtn.TextSize = 14
+tpBtn.TextColor3 = Color3.new(1,1,1)
+tpBtn.BackgroundColor3 = Color3.fromRGB(220, 90, 60)
+
+Instance.new("UICorner", tpBtn).CornerRadius = UDim.new(0, 10)
+
+tpBtn.MouseButton1Click:Connect(function()
+	if savedCFrame then
+		local char = player.Character
+		if char and char:FindFirstChild("HumanoidRootPart") then
+			char.HumanoidRootPart.CFrame = savedCFrame
+		end
+	end
+end)
